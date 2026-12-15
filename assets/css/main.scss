@@ -370,35 +370,38 @@ img.differentSize90 { width: 90%; }
 
 /* === Posts de análisis: tablas, avisos, chips y diagramas === */
 
-/* tablas legibles */
-.content table {
-  width: 100%;
+/* tablas legibles (solo las de contenido de post, envueltas en .table-scroll) */
+.table-scroll {
   margin: 1.6em 0;
+}
+
+.table-scroll table {
+  width: 100%;
   border-collapse: collapse;
   font-size: .88em;
   box-shadow: 0 1px 4px rgba(15, 35, 55, .08);
 }
 
-.content th,
-.content td {
+.table-scroll th,
+.table-scroll td {
   border: 1px solid #d3dce4;
   padding: .5em .8em;
   text-align: left;
   vertical-align: top;
 }
 
-.content thead th {
+.table-scroll thead th {
   background: #1a3a5c;
   color: #ffffff;
   border-color: #1a3a5c;
   font-weight: 600;
 }
 
-.content tbody tr:nth-child(even) {
+.table-scroll tbody tr:nth-child(even) {
   background: #f2f6fa;
 }
 
-.content tbody tr:hover {
+.table-scroll tbody tr:hover {
   background: #e6eef6;
 }
 
