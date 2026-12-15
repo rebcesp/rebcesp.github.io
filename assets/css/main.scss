@@ -367,3 +367,179 @@ img.differentSize90 { width: 90%; }
     page-break-before: always;
   }
 }
+
+/* === Posts de análisis: tablas, avisos, chips y diagramas === */
+
+/* tablas legibles */
+.content table {
+  width: 100%;
+  margin: 1.6em 0;
+  border-collapse: collapse;
+  font-size: .88em;
+  box-shadow: 0 1px 4px rgba(15, 35, 55, .08);
+}
+
+.content th,
+.content td {
+  border: 1px solid #d3dce4;
+  padding: .5em .8em;
+  text-align: left;
+  vertical-align: top;
+}
+
+.content thead th {
+  background: #1a3a5c;
+  color: #ffffff;
+  border-color: #1a3a5c;
+  font-weight: 600;
+}
+
+.content tbody tr:nth-child(even) {
+  background: #f2f6fa;
+}
+
+.content tbody tr:hover {
+  background: #e6eef6;
+}
+
+/* scroll horizontal para tablas en pantallas pequeñas */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-scroll table {
+  margin-top: .2em;
+}
+
+@media screen and (max-width: 700px) {
+  .table-scroll table {
+    min-width: 620px;
+  }
+}
+
+/* cajas de aviso */
+.aviso {
+  border-left: 5px solid #3a6ea8;
+  background: #eef4fa;
+  padding: .9em 1.2em;
+  margin: 1.6em 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.aviso.critico {
+  border-left-color: #b3341f;
+  background: #fbeeec;
+}
+
+.aviso.alerta {
+  border-left-color: #c08a00;
+  background: #fdf6e5;
+}
+
+.aviso.ok {
+  border-left-color: #2a7a3b;
+  background: #eef7ef;
+}
+
+/* chips / etiquetas de riesgo */
+.chip {
+  display: inline-block;
+  padding: .12em .65em;
+  border-radius: 4px;
+  font-size: .78em;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: #ffffff;
+  background: #1a3a5c;
+}
+
+.chip.rojo { background: #b3341f; }
+.chip.ambar { background: #c08a00; }
+.chip.verde { background: #2a7a3b; }
+.chip.gris { background: #555555; }
+
+/* diagramas mermaid: fondo transparente, pan/zoom solo en táctil */
+.mermaid {
+  text-align: center;
+  margin: 2em 0;
+  padding: .5em 0;
+  overflow: hidden;
+}
+
+.mermaid svg {
+  max-width: 100%;
+}
+
+.mermaid::after {
+  content: "pellizca para ampliar · arrastra para mover";
+  display: none;
+  margin-top: .4em;
+  font-size: .72em;
+  color: #5a7a9a;
+}
+
+@media (pointer: coarse) {
+  .mermaid {
+    cursor: grab;
+  }
+  .mermaid:active {
+    cursor: grabbing;
+  }
+  .mermaid::after {
+    display: block;
+  }
+}
+
+/* lightbox para imágenes */
+.content img {
+  cursor: zoom-in;
+}
+
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8, 12, 18, .93);
+  padding: 3vmin;
+  cursor: zoom-out;
+}
+
+#lightbox.open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* términos técnicos inline: fondo sombreado tipo pill */
+.content p code,
+.content li code,
+.content td code,
+.content th code {
+  background: #e8f0f8;
+  color: #13406e;
+  padding: .08em .4em;
+  border-radius: 4px;
+  font-size: .85em;
+}
+
+/* resaltador para frases clave */
+mark {
+  background: #ffed9e;
+  color: inherit;
+  padding: .05em .2em;
+  border-radius: 3px;
+}
+
+/* pies de figura */
+p.center em {
+  color: #555;
+  font-size: .9em;
+}

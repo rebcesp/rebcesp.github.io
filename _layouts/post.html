@@ -35,3 +35,98 @@ layout: default
     Escrito por {{ site.name }}
   </p>
 </footer>
+
+<script>
+(function () {
+  var lb = document.createElement("div");
+  lb.id = "lightbox";
+  lb.setAttribute("role", "dialog");
+  lb.setAttribute("aria-label", "Imagen ampliada");
+  var lbImg = document.createElement("img");
+  lb.appendChild(lbImg);
+  document.body.appendChild(lb);
+
+  function close() { lb.classList.remove("open"); }
+  lb.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") close();
+  });
+
+  document.querySelectorAll(".content img").forEach(function (img) {
+    img.addEventListener("click", function () {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || "";
+      lb.classList.add("open");
+    });
+  });
+
+  document.querySelectorAll(".content table").forEach(function (table) {
+    var wrap = document.createElement("div");
+    wrap.className = "table-scroll";
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  });
+})();
+</script>
+
+{% if page.mermaid %}
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.3/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+<script>
+mermaid.initialize({
+  startOnLoad: false,
+  theme: "base",
+  themeVariables: {
+    primaryColor: "#1a3a5c",
+    primaryTextColor: "#e8eef5",
+    primaryBorderColor: "#3a6ea8",
+    secondaryColor: "#16324a",
+    tertiaryColor: "#0f2436",
+    lineColor: "#7a8aa0",
+    fontFamily: "Roboto, sans-serif"
+  },
+  flowchart: { htmlLabels: true, curve: "basis" }
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+  mermaid.run({ querySelector: ".mermaid" }).then(function () {
+    document.querySelectorAll(".mermaid").forEach(function (box) {
+      var el = box.querySelector("svg");
+      if (!el || !el.viewBox || !el.viewBox.baseVal.width) return;
+
+      var vb = el.viewBox.baseVal;
+
+      function sizeSvg() {
+        var w = box.clientWidth - 1;
+        el.setAttribute("width", w + "px");
+        el.setAttribute("height", Math.round(w * vb.height / vb.width) + "px");
+      }
+
+      sizeSvg();
+
+      var touch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
+
+      var pz = svgPanZoom(el, {
+        zoomEnabled: touch,
+        controlIconsEnabled: false,
+        fit: true,
+        center: true,
+        minZoom: 1,
+        maxZoom: 10,
+        dblClickZoomEnabled: touch,
+        pinchEnabled: touch,
+        panEnabled: touch,
+        mouseWheelZoomEnabled: touch
+      });
+
+      window.addEventListener("resize", function () {
+        sizeSvg();
+        pz.resize();
+        pz.fit();
+        pz.center();
+      });
+    });
+  });
+});
+</script>
+{% endif %}

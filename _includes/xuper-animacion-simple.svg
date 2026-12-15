@@ -1,0 +1,108 @@
+<svg viewBox="0 0 960 580" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width: 880px; height: auto; display: block; margin: 0 auto;" font-family="Roboto, Arial, sans-serif">
+  <defs>
+    <style>
+      .flowd { stroke-dasharray: 7 7; animation: dm 1.1s linear infinite; }
+      @keyframes dm { to { stroke-dashoffset: -14; } }
+      .play { animation: pulse 1.6s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+      .watch { animation: watchp 2.6s ease-in-out infinite; }
+      @keyframes watchp { 0%,100% { opacity: 0; } 50% { opacity: .22; } }
+      .lbl { font-size: 16px; fill: #333; }
+    </style>
+  </defs>
+
+  <text x="480" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#16324a">¿Qué hace la app en secreto?</text>
+  <text x="480" y="72" text-anchor="middle" font-size="16" fill="#7a8aa0">Explicado fácil, sin tecnicismos</text>
+
+  <!-- ================= TELÉFONO ================= -->
+  <text x="170" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="#16324a">Tu teléfono</text>
+  <rect x="70" y="140" width="200" height="330" rx="24" fill="#ffffff" stroke="#16324a" stroke-width="4"/>
+  <rect x="86" y="168" width="168" height="274" rx="8" fill="#eef4fa"/>
+
+  <!-- app de TV arriba -->
+  <rect x="100" y="182" width="140" height="86" rx="10" fill="#1a3a5c"/>
+  <polygon points="158,204 158,244 192,224" fill="#ffffff" class="play"/>
+  <text x="170" y="262" text-anchor="middle" font-size="13" fill="#cfe0f0">ves TV gratis</text>
+
+  <!-- tu banco abajo -->
+  <rect x="100" y="300" width="140" height="120" rx="10" fill="#ffffff" stroke="#2a7a3b" stroke-width="3"/>
+  <text x="170" y="330" text-anchor="middle" font-size="13" fill="#555">tu banco</text>
+  <text x="170" y="378" text-anchor="middle" font-size="42" fill="#2a7a3b">$</text>
+
+  <!-- brillo rojo: alguien mira tu pantalla -->
+  <rect x="86" y="168" width="168" height="274" rx="8" fill="#e74c3c" class="watch"/>
+
+  <!-- puerta oculta dentro del teléfono -->
+  <path d="M 244 224 C 296 240, 296 400, 244 414" fill="none" stroke="#b3341f" stroke-width="3" class="flowd"/>
+  <circle cx="300" cy="320" r="14" fill="#b3341f"/>
+  <text x="300" y="325" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">!</text>
+  <text x="316" y="300" font-size="13" fill="#b3341f" transform="rotate(0)">puerta</text>
+  <text x="316" y="316" font-size="13" fill="#b3341f">oculta</text>
+
+  <!-- paso 1 -->
+  <circle cx="48" cy="182" r="15" fill="#16324a"/>
+  <text x="48" y="188" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">1</text>
+
+  <!-- ================= DESCONOCIDO ================= -->
+  <text x="780" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="#7a1f1f">Un desconocido, lejos</text>
+
+  <!-- monitor -->
+  <rect x="680" y="140" width="200" height="150" rx="10" fill="#ffffff" stroke="#7a1f1f" stroke-width="3"/>
+  <rect x="694" y="154" width="172" height="112" rx="5" fill="#eef4fa"/>
+  <!-- copia de tu pantalla en su monitor -->
+  <rect x="722" y="172" width="116" height="80" rx="6" fill="#ffffff" stroke="#2a7a3b" stroke-width="2"/>
+  <text x="780" y="192" text-anchor="middle" font-size="11" fill="#555">tu banco</text>
+  <text x="780" y="232" text-anchor="middle" font-size="30" fill="#2a7a3b">$</text>
+  <rect x="762" y="290" width="36" height="8" rx="3" fill="#c9d4de"/>
+  <rect x="730" y="298" width="100" height="6" rx="3" fill="#c9d4de"/>
+
+  <!-- personita -->
+  <circle cx="780" cy="350" r="22" fill="#f0c8a0"/>
+  <path d="M 756 344 a 24 24 0 0 1 48 0 z" fill="#4a3728"/>
+  <rect x="742" y="372" width="76" height="52" rx="16" fill="#7a1f1f"/>
+  <!-- laptop -->
+  <rect x="726" y="404" width="108" height="56" rx="6" fill="#3a3f45"/>
+  <rect x="716" y="458" width="128" height="8" rx="4" fill="#2a2e33"/>
+
+  <!-- paso 2 -->
+  <circle cx="650" cy="170" r="15" fill="#16324a"/>
+  <text x="650" y="176" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">2</text>
+
+  <!-- ================= VUELO: fotos de tu pantalla ================= -->
+  <path d="M 286 240 C 420 240, 540 210, 676 200" fill="none" stroke="#4a90e2" stroke-width="3" class="flowd"/>
+  <text x="480" y="200" text-anchor="middle" font-size="16" fill="#2a5a8a">tu pantalla se copia y viaja hasta él</text>
+
+  <rect width="30" height="22" rx="4" fill="#ffffff" stroke="#4a90e2" stroke-width="2">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 286 240 C 420 240, 540 210, 676 200"/>
+  </rect>
+  <rect width="30" height="22" rx="4" fill="#ffffff" stroke="#4a90e2" stroke-width="2">
+    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 286 240 C 420 240, 540 210, 676 200"/>
+  </rect>
+  <rect width="30" height="22" rx="4" fill="#ffffff" stroke="#4a90e2" stroke-width="2">
+    <animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M 286 240 C 420 240, 540 210, 676 200"/>
+  </rect>
+
+  <!-- ================= VUELO: toques de vuelta ================= -->
+  <path d="M 676 430 C 540 450, 420 460, 286 440" fill="none" stroke="#b3341f" stroke-width="3" class="flowd"/>
+  <text x="480" y="478" text-anchor="middle" font-size="16" fill="#b3341f">y sus dedos tocan tu teléfono como si fueran los tuyos</text>
+
+  <!-- cursor dedo volando de regreso -->
+  <polygon points="0,0 14,14 8,15 12,24 8,25 4,16 0,20" fill="#b3341f">
+    <animateMotion dur="2.2s" repeatCount="indefinite" rotate="auto" path="M 676 430 C 540 450, 420 460, 286 440"/>
+  </polygon>
+
+  <!-- onda del toque sobre el banco -->
+  <circle cx="170" cy="360" r="0" fill="none" stroke="#b3341f" stroke-width="4">
+    <animate attributeName="r" values="0;0;20;26" keyTimes="0;.86;.94;1" dur="2.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;0.9;0" keyTimes="0;.86;.92;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- paso 3 -->
+  <circle cx="650" cy="430" r="15" fill="#16324a"/>
+  <text x="650" y="436" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">3</text>
+
+  <!-- moraleja -->
+  <rect x="60" y="512" width="840" height="52" rx="10" fill="#fbeeec" stroke="#b3341f" stroke-width="1.5"/>
+  <text x="480" y="534" text-anchor="middle" font-size="17" fill="#7a1f1f">La app promete TV gratis… pero deja que un desconocido</text>
+  <text x="480" y="556" text-anchor="middle" font-size="17" font-weight="700" fill="#7a1f1f">VEA tu pantalla y USE tu teléfono — también tu banco</text>
+</svg>
