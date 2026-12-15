@@ -7,7 +7,7 @@ published: yes
 mermaid: yes
 ---
 
-<img src="/assets/img/xuper-tv/fb-xuper-argentina.png" alt="Xuper TV ejecutándose en un televisor — captura real publicada por usuarios en Facebook">
+<img src="/assets/img/xuper-tv/portada-bank-dropper.png" alt="Bank Dropper Trojan — malware bancario para Android">
 
 <div class="aviso ok">
 <strong>Propósito de esta investigación:</strong> este análisis se realiza de forma proactiva y con fines exclusivamente defensivos. El objetivo es documentar la amenaza, recomendar medidas de detección y mitigación, y ayudar a entidades financieras, equipos de seguridad y usuarios a protegerse frente a este tipo de malware.
